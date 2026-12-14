@@ -2,6 +2,7 @@ import pandas as pd
 import time
 import io
 import requests
+from cryptocmd import CmcScraper
 
 ignore_list = {
     "USDT", "USDC", "BUSD", "DAI", "TUSD",
@@ -71,3 +72,64 @@ def get_top10_on_range(start, end, save_path):
     result = pd.concat(all_slices, ignore_index=True)
     result.to_csv(save_path, index=False)
     print(f'ошибок:{len(failed_slices)}')
+
+
+def get_daily_prices(coins, start, end, save_path):
+    all_prices = []
+    failed = []
+
+    for i, coin in enumerate(coins, 1):
+        try:
+            scraper = CmcScraper(coin, start, end)
+            df = scraper.get_dataframe()
+
+            df = df[['Date', 'Close']].copy()
+
+            df['symbol'] = coin
+            df['Date'] = pd.to_datetime(df['Date'])
+            df = df.rename(columns={'Date': 'date', 'Close': 'price'})
+            all_prices.append(df)
+            time.sleep(3)
+
+        except Exception as e:
+            print(f"Ошибка {coin}: {e}")
+            failed.append(coin)
+
+    if not all_prices:
+            raise ValueError("Не удалось загрузить данные")
+
+    result = pd.concat(all_prices, ignore_index=True)
+    result = result[["date", "symbol", "price"]]
+    result = result.sort_values(["date", "symbol"])
+
+    result.to_csv(save_path, index=False)
+    return result
+
+
+def calculate_weights(path, save_path, capping = 0.35):
+    df = pd.read_csv(path)
+    results = []
+
+    for date, top10_period in df.groupby('snapshot_date'):
+        top10_period = top10_period.copy().reset_index(drop=True)
+
+        total = top10_period['market_cap_usd'].sum()
+        top10_period['weight'] = top10_period['market_cap_usd'] / total
+
+        while (top10_period['weight'] > capping).any():
+            over = top10_period['weight'] > capping
+            under = top10_period['weight'] < capping
+
+            excess = (top10_period.loc[over, 'weight'] - capping).sum()
+
+            top10_period.loc[over, 'weight'] = capping
+
+            under_sum = top10_period.loc[under, 'weight'].sum()
+            top10_period.loc[under, 'weight'] += excess * (top10_period.loc[under, 'weight'] / under_sum)
+
+        results.append(top10_period)
+
+    result = pd.concat(results, ignore_index=True)
+
+    result.to_csv(save_path, index=False)
+    return result
