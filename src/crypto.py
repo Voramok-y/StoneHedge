@@ -133,3 +133,87 @@ def calculate_weights(path, save_path, capping = 0.35):
 
     result.to_csv(save_path, index=False)
     return result
+
+
+def calculate_returns(path_top10, path_prices, save_path):
+    top = pd.read_csv(path_top10)
+    top["symbol"] = top["symbol"].replace({
+        "LUNA": "LUNC"
+    })
+
+    prices = pd.read_csv(path_prices)
+
+    top["snapshot_date"] = pd.to_datetime(top["snapshot_date"])
+    prices["date"] = pd.to_datetime(prices["date"])
+
+    month_ends = pd.date_range(
+        start="2020-12-31",
+        end="2026-09-30",
+        freq="ME"
+    )
+
+    results = []
+
+    for i in range(1, len(month_ends)):
+        start_date = month_ends[i - 1]
+        end_date = month_ends[i]
+
+        snapshots = top[
+            top["snapshot_date"] <= start_date
+            ]["snapshot_date"]
+
+        snapshot_date = snapshots.max()
+
+        current = top[top['snapshot_date'] == snapshot_date].copy()
+
+        start_prices = prices[
+            prices["date"] == start_date
+            ][["symbol", "price"]].copy()
+
+        end_prices = prices[
+            prices["date"] == end_date
+            ][["symbol", "price"]].copy()
+
+        current = current.merge(
+            start_prices,
+            on="symbol",
+            how="left"
+        )
+
+        current = current.rename(columns={
+            "price": "price_start"
+        })
+
+        current = current.merge(
+            end_prices,
+            on="symbol",
+            how="left"
+        )
+
+        current = current.rename(columns={
+            "price": "price_end"
+        })
+
+        if current[["price_start", "price_end"]].isna().any().any():
+            missing = current.loc[
+                current[["price_start", "price_end"]].isna().any(axis=1),
+                ["symbol", "price_start", "price_end"]
+            ]
+
+            raise ValueError(
+                f"Отсутствуют цены за период {start_date} — {end_date}:\n{missing}"
+            )
+
+        current["return"] = (current["price_end"] / current["price_start"] - 1)
+
+        current["weighted_return"] = (current["return"] * current["weight"])
+
+        index_return = current["weighted_return"].sum()
+
+        results.append({'date' : end_date, 'return' : index_return})
+
+    result = pd.DataFrame(results)
+
+    result.to_csv(save_path, index=False)
+
+    return result
