@@ -16,9 +16,9 @@ class OptimizationResponse(BaseModel):
     inflation_year: float
     amount_rub: float
     allocation_rub: dict[str, float]
-    usd_rate: float
-    usd_rate_date: str
-    crypto_usd: float
+    usd_rate: float | None = None
+    usd_rate_date: str | None = None
+    crypto_usd: float | None = None
 
 
 class RunOut(BaseModel):

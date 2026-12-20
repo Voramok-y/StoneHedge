@@ -1,24 +1,25 @@
 import requests
 import xmltodict
 
-url = "https://www.cbr.ru/scripts/XML_daily.asp"
+CBR_URL = "https://www.cbr.ru/scripts/XML_daily.aspap"
+TIMEOUT_SECONDS = 5
 
-def get_usd_rate() -> dict:
-    response = requests.get(url, timeout=10)
-    response.raise_for_status()
 
-    data = xmltodict.parse(response.content)
+def get_usd_rate() -> dict | None:
+    try:
+        response = requests.get(CBR_URL, timeout=TIMEOUT_SECONDS)
+        response.raise_for_status()
 
-    valutes = data["ValCurs"]["Valute"]
+        data = xmltodict.parse(response.content)
+        valutes = data["ValCurs"]["Valute"]
 
-    usd = next(
-        item for item in valutes
-        if item["CharCode"] == "USD"
-    )
+        usd = next(item for item in valutes if item["CharCode"] == "USD")
 
-    rate = float(usd["Value"].replace(",", ".")) / int(usd["Nominal"])
+        rate = float(usd["Value"].replace(",", ".")) / int(usd["Nominal"])
 
-    return {
-        "usd_rate": rate,
-        "rate_date": data["ValCurs"]["@Date"]
-    }
+        return {
+            "usd_rate": rate,
+            "rate_date": data["ValCurs"]["@Date"],
+        }
+    except Exception:
+        return None

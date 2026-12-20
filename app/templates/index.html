@@ -15,6 +15,7 @@
     >
 
     <!-- Собственные стили -->
+    <!-- Собственные стили -->
     <link rel="stylesheet" href="/static/style.css">
 
     <!-- Chart.js -->
@@ -656,12 +657,18 @@
 
 
                 // Валютная информация
-                document.getElementById("currencyInfo").textContent =
-                    "Курс USD: " + data.usd_rate +
-                    " ₽ (" + data.usd_rate_date + ")" +
-                    " · Криптодоля: ≈ " +
-                    rubles(data.allocation_rub.crypto_rub) +
-                    " / " + data.crypto_usd + " $";
+                const currencyInfo = document.getElementById("currencyInfo");
+
+                if (data.usd_rate === null) {
+                    currencyInfo.textContent = "Курс USD временно недоступен";
+                } else {
+                    currencyInfo.textContent =
+                        "Курс USD: " + data.usd_rate.toFixed(2) +
+                        " ₽ (" + data.usd_rate_date + ")" +
+                        " · Криптодоля: ≈ " +
+                        rubles(data.allocation_rub.crypto_rub) +
+                        " / " + data.crypto_usd + " $";
+                }
 
 
                 // Показываем результаты

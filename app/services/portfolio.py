@@ -32,15 +32,21 @@ def run_optimization(max_crypto : float, amount_rub: float = 1_000_000) -> dict:
 
     res = optimizer.optimize_portfolio(returns, rf, max_crypto)
 
-    currency = get_usd_rate()
-    usd_rate = currency["usd_rate"]
-
     allocation_rub = {
         asset: round(weight * amount_rub, 2)
         for asset, weight in res["weights"].items()
     }
 
-    crypto_usd = round(allocation_rub["crypto_rub"] / usd_rate, 2)
+    currency = get_usd_rate()
+
+    if currency is not None:
+        usd_rate = currency["usd_rate"]
+        usd_rate_date = currency["rate_date"]
+        crypto_usd = round(allocation_rub["crypto_rub"] / usd_rate, 2)
+    else:
+        usd_rate = None
+        usd_rate_date = None
+        crypto_usd = None
 
     res['max_crypto'] = max_crypto
     res['return_year'] = (1 + res['return']) ** 12 - 1
@@ -49,7 +55,7 @@ def run_optimization(max_crypto : float, amount_rub: float = 1_000_000) -> dict:
     res["amount_rub"] = amount_rub
     res["allocation_rub"] = allocation_rub
     res["usd_rate"] = usd_rate
-    res["usd_rate_date"] = currency["rate_date"]
+    res["usd_rate_date"] = usd_rate_date
     res["crypto_usd"] = crypto_usd
 
     return res
