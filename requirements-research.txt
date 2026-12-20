@@ -1,0 +1,6 @@
+-r requirements.txt
+cryptocmd==0.6.5
+matplotlib==3.11.2
+ipykernel==7.4.0
+yfinance==1.8.0
+openpyxl==3.1.5

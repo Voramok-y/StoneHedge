@@ -5,3 +5,5 @@ __pycache__/
 .ipynb_checkpoints/
 .env
 .env.*
+*.db
+.pytest_cache/
