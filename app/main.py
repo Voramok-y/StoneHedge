@@ -1,14 +1,14 @@
-from app.schemas import OptimizationRequest, OptimizationResponse
-from app.services.portfolio import run_optimization
-from fastapi import FastAPI, Depends, HTTPException
-from sqlalchemy.orm import Session
-from app import models, repository
-from app.db import Base, engine, get_db
-from app.schemas import RunOut
+from pathlib import Path
+
+from fastapi import Depends, FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
-from fastapi import Request
-from pathlib import Path
+from sqlalchemy.orm import Session
+
+from app import models, repository  # noqa: F401
+from app.db import Base, engine, get_db
+from app.schemas import OptimizationRequest, OptimizationResponse, RunOut
+from app.services.portfolio import run_optimization
 
 
 Base.metadata.create_all(bind=engine)
