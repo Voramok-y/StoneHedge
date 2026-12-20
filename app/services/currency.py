@@ -1,7 +1,7 @@
 import requests
 import xmltodict
 
-CBR_URL = "https://www.cbr.ru/scripts/XML_daily.aspap"
+CBR_URL = "https://www.cbr.ru/scripts/XML_daily.asp"
 TIMEOUT_SECONDS = 5
 
 
