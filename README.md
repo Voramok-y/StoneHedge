@@ -83,22 +83,31 @@ pip install -r requirements-research.txt
 
 ```
 StoneHedge/
-├── app/                  # веб-приложение
-│   ├── main.py           # FastAPI, маршруты
-│   ├── db.py             # подключение к SQLite
-│   ├── models.py         # модель таблицы optimization_runs
-│   ├── repository.py     # сохранение и чтение истории
-│   ├── schemas.py        # схемы запросов и ответов (Pydantic)
-│   ├── services/         # бизнес-логика: оптимизация, курс ЦБ
-│   ├── templates/        # HTML-шаблон
-│   └── static/           # стили
-├── src/                  # алгоритмы: оптимизатор, расчёт весов криптоиндекса
+├── app/                              # веб-приложение
+│   ├── main.py                       # FastAPI, маршруты
+│   ├── db.py                         # подключение к SQLite
+│   ├── models.py                     # модель таблицы optimization_runs
+│   ├── repository.py                 # сохранение и чтение истории
+│   ├── schemas.py                    # схемы запросов и ответов (Pydantic)
+│   ├── services/
+│   │   ├── portfolio.py              # запуск оптимизации, загрузка данных
+│   │   └── currency.py               # курс USD от ЦБ РФ
+│   ├── templates/index.html          # страница интерфейса
+│   └── static/style.css              # стили
+├── src/                              # расчётная часть
+│   ├── optimizer.py                  # оптимизация портфеля (максимум Шарпа)
+│   ├── crypto.py                     # построение криптоиндекса
+│   └── csv_xlsx_processing.py        # обработка исходных CSV и XLSX
 ├── data/
-│   ├── raw/              # исходные данные
-│   └── processed/        # подготовленные месячные ряды
-├── research/             # блокноты: сбор данных, криптоиндекс, анализ
-├── requirements.txt
-└── requirements-research.txt
+│   ├── raw/                          # исходные выгрузки (индексы МосБиржи, ИПЦ Росстата, курс ЦБ)
+│   └── processed/                    # подготовленные месячные ряды и итоговая таблица доходностей
+├── research/                         # исследовательская часть
+│   ├── 01_data_collection.ipynb      # сбор и подготовка данных
+│   ├── 02_crypto_index.ipynb         # построение криптоиндекса
+│   ├── 03_exploratory_analysis.ipynb # анализ и сравнение портфелей
+│   └── reports/figures/              # графики для отчёта
+├── requirements.txt                  # зависимости сервиса
+└── requirements-research.txt         # зависимости для блокнотов
 ```
 
 ## Данные и методика
