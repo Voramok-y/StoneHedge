@@ -1,0 +1,387 @@
+
+:root {
+    --navy: #152238;
+    --navy-blue: #1B2F4B;
+    --steel-blue: #7893B1;
+    --light-bg: #EBF0F7;
+    --white: #FFFFFF;
+    --text-secondary: #415573;
+}
+
+body {
+    background-color: var(--light-bg);
+    color: var(--navy);
+    font-family: Arial, sans-serif;
+}
+
+.hero-section {
+    padding-top: 45px;
+    padding-bottom: 45px;
+}
+
+.hero-label {
+    color: var(--steel-blue);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    color: var(--navy);
+    font-size: 46px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    color: var(--text-secondary);
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+
+.optimizer-section {
+    max-width: 700px;
+    margin-top: 20px;
+}
+
+.optimizer-card {
+    background-color: var(--white);
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #DCE4EE;
+}
+
+.card-heading {
+    margin-bottom: 30px;
+}
+
+.card-heading h2 {
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.card-heading p {
+    color: var(--text-secondary);
+    margin-bottom: 0;
+}
+
+.form-label {
+    color: var(--navy);
+    font-weight: 600;
+}
+
+.custom-input {
+    padding: 12px;
+    border: 1px solid #C9D4E1;
+    border-radius: 7px;
+}
+
+.custom-input:focus {
+    border-color: var(--navy-blue);
+    box-shadow: 0 0 0 3px rgba(27, 47, 75, 0.12);
+}
+
+
+
+.site-navbar {
+    background-color: var(--navy);
+    padding: 18px 0;
+}
+
+.site-navbar .navbar-brand {
+    color: var(--white);
+    letter-spacing: 1px;
+}
+
+.site-navbar .nav-link {
+    color: #B9C8D9;
+    margin-left: 20px;
+}
+
+.site-navbar .nav-link:hover {
+    color: var(--white);
+}
+
+
+.optimize-button {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--navy-blue);
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 7px;
+    border: none;
+    transition: background-color 0.2s ease;
+}
+
+.optimize-button:hover {
+    background-color: var(--navy);
+    color: var(--white);
+}
+
+.form-note {
+    color: var(--text-secondary);
+    font-size: 13px;
+    text-align: center;
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+
+.results-section {
+    max-width: 700px;
+    margin-top: 40px;
+}
+
+.results-section h2 {
+    color: var(--navy);
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.results-card {
+    background-color: var(--white);
+    border: 1px solid #DCE4EE;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.result-item {
+    margin-bottom: 20px;
+}
+
+.result-item p {
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.result-item h3 {
+    color: var(--navy-blue);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.results-card h4 {
+    color: var(--navy);
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.allocation-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #E5EAF0;
+}
+
+#currencyInfo {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+.chart-container {
+    position: relative;
+    max-width: 320px;
+    height: 280px;
+    margin: 0 auto 25px;
+}
+.chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 320px;
+    height: 280px;
+    margin: 0 auto;
+}
+.metric-card {
+    background-color: #F4F7FB;
+    border: 1px solid #DCE4EE;
+    border-radius: 10px;
+    padding: 20px;
+    height: 100%;
+    margin-bottom: 0;
+}
+
+.metric-card p {
+    font-size: 14px;
+    min-height: 42px;
+}
+
+.metric-card h3 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.metric-card span {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+/* История оптимизаций */
+
+.history-section {
+    margin-top: 60px;
+}
+
+.history-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 20px;
+}
+
+.history-heading h2 {
+    color: var(--navy);
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.history-heading p:not(.hero-label) {
+    color: var(--text-secondary);
+    margin-bottom: 0;
+}
+
+.history-card {
+    background-color: var(--white);
+    border: 1px solid #DCE4EE;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.history-table {
+    margin-bottom: 0;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.history-table thead th {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    background-color: #F4F7FB;
+    padding: 14px;
+}
+
+.history-table tbody td {
+    color: var(--navy);
+    font-size: 14px;
+    padding: 14px;
+}
+
+.history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.history-empty {
+    text-align: center;
+    color: var(--text-secondary) !important;
+    padding: 30px !important;
+}
+
+.history-refresh-button {
+    background-color: var(--navy-blue);
+    color: var(--white);
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.history-refresh-button:hover {
+    background-color: var(--navy);
+}
+
+.history-message {
+    color: #A33B3B;
+    font-size: 13px;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+@media (max-width: 576px) {
+
+    .history-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+/* О модели оптимизации */
+
+.about-section {
+    margin-top: 70px;
+    margin-bottom: 30px;
+}
+
+.about-heading {
+    max-width: 750px;
+    margin-bottom: 30px;
+}
+
+.about-heading h2 {
+    color: var(--navy);
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.about-heading > p:last-child {
+    color: var(--text-secondary);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.about-card {
+    height: 100%;
+    padding: 28px;
+    background-color: var(--white);
+    border: 1px solid #DCE4EE;
+    border-radius: 12px;
+}
+
+.about-number {
+    color: var(--steel-blue);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.about-card h3 {
+    color: var(--navy);
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.about-card p,
+.about-card li {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.about-card ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.about-card li {
+    margin-bottom: 7px;
+}
+
+.about-disclaimer {
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 25px;
+}
